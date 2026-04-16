@@ -1,0 +1,203 @@
+/* --- MINIMALIST GLOBAL STYLES --- */
+:root {
+    --primary-dark: #2d3436;   /* Deep Charcoal */
+    --accent-blue: #636e72;    /* Muted Slate */
+    --bg-light: #f9f9f9;       /* Ghost White */
+    --text-gray: #636e72;      /* Sophisticated Grey */
+    --white: #ffffff;
+    --border-color: #eeeeee;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--primary-dark);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    padding: 100px 5%;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-image-placeholder {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 8px solid var(--bg-light);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+.hero-text-container {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 5px;
+}
+
+.hero h3 {
+    color: var(--accent-blue);
+    font-size: 1.1rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-gray);
+    max-width: 700px;
+}
+
+/* --- PORTFOLIO SECTION --- */
+.portfolio {
+    padding: 80px 5%;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: start;
+}
+
+.column h2 {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.projects-container {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+
+.project-card {
+    flex: 1;
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--primary-dark);
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.project-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.project-card p {
+    font-size: 0.95rem;
+    color: var(--text-gray);
+}
+
+/* --- SKILLS CARD --- */
+.skills-card {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.skill-group h4 { 
+    color: var(--primary-dark); 
+    margin-bottom: 12px; 
+    font-size: 0.9rem; 
+    text-transform: uppercase;
+}
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tag { 
+    background-color: var(--bg-light); 
+    color: var(--text-gray); 
+    padding: 6px 14px; 
+    border-radius: 4px; 
+    font-size: 0.8rem; 
+    font-weight: 600;
+    border: 1px solid var(--border-color);
+}
+
+/* --- MINIMALIST CIRCULAR CONTACT BUTTONS --- */
+#contact { 
+    padding: 100px 5%; 
+    text-align: center; 
+    background-color: var(--primary-dark); 
+    color: var(--white); 
+}
+
+.contact-links { 
+    margin-top: 40px; 
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.btn { 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background-color: var(--white); 
+    color: var(--primary-dark); 
+    text-decoration: none; 
+    border-radius: 50%; 
+    font-size: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+.btn:hover { 
+    background-color: var(--white); 
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+footer { 
+    text-align: center; 
+    padding: 30px; 
+    font-size: 0.85rem; 
+    color: #999; 
+    background-color: var(--bg-light); 
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .projects-container { flex-direction: column; }
+    .hero h1 { font-size: 2.2rem; }
+}

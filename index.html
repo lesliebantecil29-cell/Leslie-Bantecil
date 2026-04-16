@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leslie D. Bantecil | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-dark: #2d3436;   /* Deep Charcoal */
+            --accent-blue: #636e72;    /* Muted Slate */
+            --bg-light: #f9f9f9;       /* Ghost White */
+            --text-gray: #636e72;      /* Sophisticated Grey */
+            --white: #ffffff;
+            --border-color: #eeeeee;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background: var(--primary-dark);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+        }
+
+        nav ul li { margin: 0 20px; }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--accent-blue); }
+
+        /* About Me Section */
+        .about-section {
+            padding: 100px 10%;
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            max-width: 1100px;
+            width: 100%;
+        }
+
+        .profile-box img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 8px solid var(--bg-light);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .about-text h1 {
+            font-size: 3rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .about-text h3 {
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+        }
+
+        /* Combined Projects & Skills */
+        .portfolio-main {
+            padding: 80px 10%;
+        }
+
+        .content-grid {
+            display: flex;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .column { flex: 1; }
+
+        .column h2 {
+            margin-bottom: 30px;
+            color: var(--primary-dark);
+            border-bottom: 3px solid var(--accent-blue);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* Card Design */
+        .card {
+            background: var(--pure-white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-dark);
+            transition: 0.3s;
+            opacity: 0; 
+            transform: translateY(20px); 
+        }
+
+        .card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .card h4 {
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Skill Tags */
+        .skill-group { margin-bottom: 15px; }
+        .skill-group strong { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--primary-dark); }
+        
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background: #eef2f3;
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+    /* --- Circular Icon Button Styles --- */
+    #contact {
+        padding: 80px 10%;
+        text-align: center;
+        background: var(--primary-dark);
+        color: var(--white);
+    }
+
+    .contact-buttons {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin-top: 30px;
+    }
+
+    .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 60px;  /* Fixed width for circle */
+        height: 60px; /* Fixed height for circle */
+        background: var(--accent-blue);
+        color: var(--pure-white);
+        text-decoration: none;
+        border-radius: 50%; /* Makes it a circle */
+        font-size: 1.5rem;  /* Larger icons */
+        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover { 
+        background: var(--pure-white);
+        color: var(--accent-blue);
+        transform: translateY(-5px) scale(1.1);
+    }
+</style>
+
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about" class="about-section">
+            <div class="about-container">
+                <div class="profile-box">
+                    <img src="profile.jpg" alt="Leslie D. Bantecil">
+                </div>
+                <div class="about-text">
+                    <h1>Leslie D. Bantecil</h1>
+                    <h3>Computer Science Student</h3>
+                    <p>I have a strong interest in the intersection of technology and creativity. Driven by curiosity and continuous learning, I am developing my skills in web development and creating software solutions to simplify tasks and processes. I aim to build practical, user-friendly solutions that address real-world challenges and make a meaningful impact.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="portfolio-main">
+            <div class="content-grid">
+                
+                <div class="column">
+                    <h2>Projects</h2>
+                    <div class="card">
+                        <h4>Library Monitoring System</h4>
+                        <p>A web-based system for TCCSTFI featuring QR code scanning for student logs and SQL database management.</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>YOLOv8 Brand Detection</h4>
+                        <p>An AI project trained to identify consumer products using computer vision and deep learning frameworks.</p>
+                    </div>
+                </div>
+
+                <div class="column">
+                    <h2>Technical Skills</h2>
+                    <div class="card">
+                        <div class="skill-group">
+                            <strong>Programming & Web</strong>
+                            <div class="tags">
+                                <span class="tag">PHP</span> <span class="tag">JavaScript</span> 
+                                <span class="tag">HTML/CSS</span>
+                            </div>
+                        </div>
+                        <div class="skill-group">
+                            <strong>Database & Tools</strong>
+                            <div class="tags">
+                                <span class="tag">MySQL</span> <span class="tag">Postman</span> 
+                                <span class="tag">GitHub</span>
+                            </div>
+                        </div>
+        
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact">
+    <h2>Get In Touch</h2>
+    <div class="contact-buttons">
+        <a href="https://web.facebook.com/nnnuts/" class="btn" target="_blank" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lesliebantecil29@gmail.com&su=Portfolio%20Inquiry" 
+   class="btn" 
+   title="Email Me" 
+   target="_blank">
+    <i class="fas fa-envelope"></i>
+</a>
+        <a href="https://www.instagram.com/prtty_chear/" class="btn" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        &copy; 2026 Leslie D. Bantecil | Computer Science Portfolio
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        
+        const revealCards = () => {
+            const triggerBottom = window.innerHeight / 5 * 4;
+            cards.forEach(card => {
+                const cardTop = card.getBoundingClientRect().top;
+                if(cardTop < triggerBottom) {
+                    card.classList.add('show');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealCards);
+        revealCards();
+    </script>
+</body>
+</html>
